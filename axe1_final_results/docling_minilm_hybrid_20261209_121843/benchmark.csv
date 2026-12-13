@@ -1,0 +1,11 @@
+config,question_id,query,latency_ms,method,Precision@10,Recall@10,RR@10,nDCG@10,HitRate@10,status
+docling_minilm_hybrid,Q001,"Quelles sont les étapes de l'inscription administrative à Paris 8 (candidature, CVEC, paiement, carte d'étudiant) ?",1199.0660000010394,hybrid,0.2,0.5,1.0,0.5962690617019731,1.0,success
+docling_minilm_hybrid,Q002,"Peut-on payer ses droits d'inscription en plusieurs fois, et jusqu'à quand ?",1167.2773000027519,hybrid,0.1,1.0,0.5,0.6309297535714574,1.0,success
+docling_minilm_hybrid,Q003,Qui est exonéré de la CVEC ?,1075.0688999833073,hybrid,0.1,1.0,0.25,0.4306765580733931,1.0,success
+docling_minilm_hybrid,Q004,Combien de livres peut-on emprunter à la BU et pour combien de temps ?,1116.1973999987822,hybrid,0.1,1.0,1.0,1.0,1.0,success
+docling_minilm_hybrid,Q005,Quels sont les horaires d'ouverture du CROUS sur le campus de Paris 8 ?,1116.2636999797542,hybrid,0.0,0.0,0.0,0.0,0.0,success
+docling_minilm_hybrid,Q006,Quelles sont les conditions d'âge pour une première bourse sur critères sociaux ?,1106.236000021454,hybrid,0.1,1.0,1.0,1.0,1.0,success
+docling_minilm_hybrid,Q007,Que peut faire un étudiant à mobilité réduite pour signaler un problème d'accessibilité sur le campus ou se faire accompagner ?,1041.6487000184134,hybrid,0.1,0.5,0.14285714285714285,0.27541155237618664,1.0,success
+docling_minilm_hybrid,Q008,Quelle démarche et quelles dates pour un étudiant étranger hors Espace économique européen qui s'inscrit pour la première fois en licence ?,1037.5856999889947,hybrid,0.1,1.0,1.0,1.0,1.0,success
+docling_minilm_hybrid,Q009,"Quel service de l'université propose des activités sportives gratuites aux étudiants, et lesquelles ?",1087.8737000166439,hybrid,0.2,1.0,0.3333333333333333,0.5249810332008934,1.0,success
+docling_minilm_hybrid,Q010,Quel est le taux de réussite en première année de licence ?,1110.2511000062805,hybrid,,,,,,no_positive_qrels

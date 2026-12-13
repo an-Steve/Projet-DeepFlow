@@ -1,0 +1,92 @@
+[
+  {
+    "question_id": "Q001",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 167,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q001",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 177,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q001",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 168,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q001",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 134,
+    "relevance": 1
+  },
+  {
+    "question_id": "Q002",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 168,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q003",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 177,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q004",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 315,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q005",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 551,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q005",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 552,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q006",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 515,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q007",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 34,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q007",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 502,
+    "relevance": 1
+  },
+  {
+    "question_id": "Q008",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 137,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q009",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 491,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q009",
+    "document_id": "e5ab6d57-0e86-4cc6-8a4c-9934b9e6c628",
+    "chunk_id": 492,
+    "relevance": 2
+  }
+]

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 86" width="260" height="86">
+  <rect x="2" y="2" width="256" height="82" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+  <rect x="14" y="14" width="58" height="58" rx="10" fill="#b91c1c"/>
+  <text x="43" y="54" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="900">8</text>
+  <text x="86" y="34" fill="#111827" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8">UNIVERSITÉ</text>
+  <text x="86" y="56" fill="#b91c1c" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="0.5">PARIS 8</text>
+  <text x="86" y="71" fill="#6b7280" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.6">VINCENNES – SAINT-DENIS</text>
+</svg>

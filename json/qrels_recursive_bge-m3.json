@@ -1,0 +1,86 @@
+[
+  {
+    "question_id": "Q001",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 59,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q001",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 62,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q001",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 46,
+    "relevance": 1
+  },
+  {
+    "question_id": "Q002",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 59,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q003",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 62,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q004",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 94,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q004",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 95,
+    "relevance": 0
+  },
+  {
+    "question_id": "Q005",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 165,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q006",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 157,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q007",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 10,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q007",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 153,
+    "relevance": 1
+  },
+  {
+    "question_id": "Q008",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 47,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q009",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 147,
+    "relevance": 2
+  },
+  {
+    "question_id": "Q009",
+    "document_id": "9591865e-4dcd-48b7-9ca2-e91ccff548f8",
+    "chunk_id": 148,
+    "relevance": 2
+  }
+]

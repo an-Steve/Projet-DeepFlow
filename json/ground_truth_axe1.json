@@ -1,0 +1,219 @@
+[
+  {
+    "question_id": "Q001",
+    "question": "Quelles sont les étapes de l'inscription administrative à Paris 8 (candidature, CVEC, paiement, carte d'étudiant) ?",
+    "type": "multi-contextes",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "L'inscription se fait en plusieurs étapes : candidature (Parcoursup pour la L1, Mon Master pour le M1, procédure d'admission sur le site de Paris 8 pour L2/L3/M2) ; acquittement de la CVEC auprès du CROUS avant l'inscription administrative ; inscription administrative via le site de Paris 8 dès début juillet ; paiement des droits (carte bancaire, chèque, espèces) ; la carte d'étudiant est délivrée après le paiement et la validation de l'inscription.",
+    "relevant_evidence": [
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 26,
+        "section": "Inscription administrative – Première inscription administrative",
+        "text": "Rendez-vous sur https://www.univ-paris8.fr/-Candidature-inscription-, dès début juillet et suivez la procédure d’inscription selon le calendrier des inscriptions administratives.",
+        "relevance": 2
+      },
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 27,
+        "section": "Contribution vie étudiante et de campus (CVEC)",
+        "text": "Tous les étudiants autorisés à s’inscrire en formation initiale dans l’enseignement supérieur français doivent s’acquitter de cette contribution auprès du CROUS avant leur inscription administrative",
+        "relevance": 2
+      },
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 26,
+        "section": "Inscription administrative",
+        "text": "La carte d’étudiant sera délivrée après le paiement des droits (qui peut s’effectuer par carte bancaire, chèque, et en espèces et, pour les écoles doctorales, par télépaiement) et la validation de l’inscription.",
+        "relevance": 2
+      },
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 21,
+        "section": "Candidature – Candidature UP8, en 1re année de licence et BUT1",
+        "text": "Saisie des vœux sur www.parcoursup.fr entre mijanvier et mi-mars pour la rentrée universitaire suivante ou en procédure complémentaire à partir de fin juin.",
+        "relevance": 1,
+        "note": "Dans le PDF le mot est coupé en fin de ligne (mi-janvier) ; vérifier le titre de section visuellement."
+      }
+    ]
+  },
+  {
+    "question_id": "Q002",
+    "question": "Peut-on payer ses droits d'inscription en plusieurs fois, et jusqu'à quand ?",
+    "type": "factuelle",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "Oui : le paiement en 3 mensualités successives est possible, par carte bancaire, jusqu'à fin septembre.",
+    "relevant_evidence": [
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 26,
+        "section": "Inscription administrative",
+        "text": "Le paiement en 3 mensualités successives est possible jusqu’à fin septembre par carte bancaire.",
+        "relevance": 2
+      }
+    ]
+  },
+  {
+    "question_id": "Q003",
+    "question": "Qui est exonéré de la CVEC ?",
+    "type": "factuelle",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "Sont exonérés de la CVEC : les boursiers de l'enseignement supérieur, les réfugiés, les demandeurs d'asile et les bénéficiaires de la protection subsidiaire.",
+    "relevant_evidence": [
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 27,
+        "section": "Contribution vie étudiante et de campus (CVEC)",
+        "text": "Les étudiants exonérés sont les boursiers de l’enseignement supérieur, les réfugiés, les demandeurs d’asile et les bénéficiaires de la protection subsidiaire.",
+        "relevance": 2
+      }
+    ]
+  },
+  {
+    "question_id": "Q004",
+    "question": "Combien de livres peut-on emprunter à la BU et pour combien de temps ?",
+    "type": "factuelle",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "Les étudiants peuvent emprunter 15 livres pour 3 semaines, avec 8 semaines de prolongation possibles (en plus : 5 CD audio, 2 livres en prêt court, 3 périodiques et 3 DVD).",
+    "relevant_evidence": [
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 44,
+        "section": "Bibliothèque universitaire – Emprunter des documents – Emprunter chez soi",
+        "text": "Étudiant(e)s, enseignant(e)s-chercheur(e)s et personnels de Paris 8 sont inscrits automatiquement et peuvent emprunter des documents. Toute personne majeure peut s’inscrire comme lecteur(e) extérieur(e) payant(e) pour bénéficier des mêmes droits. Prêts : 15 livres pour 3 semaines + 8 semaines de prolongation possibles. En plus : 5 CD audio, 2 livres prêt court, 3 périodiques et 3 DVD.",
+        "relevance": 2
+      }
+    ],
+    "notes": "La même page contient d'autres règles de prêt (ex. 5 livres pour 3 semaines) : ne pas confondre."
+  },
+  {
+    "question_id": "Q005",
+    "question": "Quels sont les horaires d'ouverture du CROUS sur le campus de Paris 8 ?",
+    "type": "factuelle",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "Sur le campus, la brasserie (bâtiment CROUS, rez-de-chaussée) est ouverte du lundi au vendredi de 8 h à 18 h ; le restaurant universitaire du lundi au vendredi de 11 h à 14 h ; la cafétéria du rez-de-chaussée du lundi au vendredi de 8 h 30 à 18 h.",
+    "relevant_evidence": [
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 74,
+        "section": "Le CROUS de Créteil – Brasserie",
+        "text": "Brasserie Bâtiment CROUS Rdc Ouverture du lundi au vendredi de 8 h à 18 h",
+        "relevance": 2
+      },
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 74,
+        "section": "Le CROUS de Créteil – Restaurant universitaire",
+        "text": "Ouvert du lundi au vendredi de 11 h à 14 h",
+        "relevance": 2,
+        "note": "À rattacher visuellement au restaurant universitaire (mise en page en colonnes)."
+      },
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 74,
+        "section": "Le CROUS de Créteil – Cafétéria",
+        "text": "Ouverture du lundi au vendredi de 8 h 30 à 18 h",
+        "relevance": 2,
+        "note": "À rattacher visuellement à la cafétéria du rez-de-chaussée (mise en page en colonnes)."
+      }
+    ],
+    "notes": "Plusieurs horaires selon le lieu : conserver tous les extraits."
+  },
+  {
+    "question_id": "Q006",
+    "question": "Quelles sont les conditions d'âge pour une première bourse sur critères sociaux ?",
+    "type": "factuelle",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "Il faut être âgé de moins de 28 ans au 1er octobre de l'année universitaire pour une première attribution de bourse.",
+    "relevant_evidence": [
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 70,
+        "section": "Bourses et autres aides financières – Conditions d’âge",
+        "text": "Être âgé de moins de 28 ans au 1er octobre de l’année universitaire pour une première attribution.",
+        "relevance": 2
+      }
+    ]
+  },
+  {
+    "question_id": "Q007",
+    "question": "Que peut faire un étudiant à mobilité réduite pour signaler un problème d'accessibilité sur le campus ou se faire accompagner ?",
+    "type": "multi-contextes",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "Une personne à mobilité réduite peut utiliser le registre d'accessibilité (ERP) installé au Poste central de sécurité incendie pour signaler un problème d'accessibilité ou se faire accompagner. Le Pôle Handicap peut aussi mettre en place des aides techniques (badge d'accès aux ascenseurs et au parking) et un local aménagé avec lit médicalisé.",
+    "relevant_evidence": [
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 10,
+        "section": "Sûreté de l’établissement, sécurité incendie et secours et assistance à la personne",
+        "text": "Un autre registre (registre d’accessibilité dans les établissements recevant du public – ERP) est installé au Poste central de sécurité incendie à la personne pour toute personne à mobilité réduite voulant signaler un problème d’accessibilité de sécurité et/ou se faire accompagner.",
+        "relevance": 2
+      },
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 69,
+        "section": "Pôle Handicap – Les aménagements possibles",
+        "text": "mise en place d’aides techniques : badge d’accès aux ascenseurs et parking, prêt de matériel informatique (micros, machine à lire … )",
+        "relevance": 1
+      },
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 69,
+        "section": "Pôle Handicap – Les aménagements possibles",
+        "text": "mise à disposition d’un local aménagé avec un lit médicalisé et un sanitaire pour les étudiants à besoins spécifiques",
+        "relevance": 1
+      }
+    ],
+    "notes": "Le guide ne contient pas de liste de bâtiments accessibles."
+  },
+  {
+    "question_id": "Q008",
+    "question": "Quelle démarche et quelles dates pour un étudiant étranger hors Espace économique européen qui s'inscrit pour la première fois en licence ?",
+    "type": "factuelle",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "La demande d'admission préalable (DAP) est obligatoire pour tout étudiant étranger hors Espace économique européen qui s'inscrit pour la première fois en L1. Le retrait et le dépôt des dossiers se font entre début octobre et mi-décembre pour la rentrée suivante, au bureau de l'admission des étudiants étrangers (bât. G, salle 016).",
+    "relevant_evidence": [
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 22,
+        "section": "Étudiants étrangers titulaires d’un diplôme étranger – Ressortissants hors EEE/UE",
+        "text": "La demande d’admission préalable (DAP) est obligatoire pour tout étudiant étranger hors Espace économique européen1 s’inscrivant pour la première fois dans une université française en première année de licence (L1)2. Le retrait et le dépôt des dossiers se font entre début octobre et mi-décembre pour la rentrée universitaire suivante (bureau de l’admission des étudiants étrangers, bât. G, salle 016).",
+        "relevance": 2,
+        "note": "Les chiffres 1 et 2 sont des appels de note dans le PDF."
+      }
+    ]
+  },
+  {
+    "question_id": "Q009",
+    "question": "Quel service de l'université propose des activités sportives gratuites aux étudiants, et lesquelles ?",
+    "type": "factuelle",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "C'est le SUAPS (Service universitaire des activités physiques et sportives), qui permet de pratiquer le sport de son choix gratuitement. Une cinquantaine d'activités sont proposées (abdos-fessiers, aïkido, athlétisme, badminton, basketball, boxe, danses, escalade, escrime, fitness, football, natation, plongée, rugby, tennis, volley-ball, yoga, zumba…), en formation qualifiante (EC) et en formation personnelle.",
+    "relevant_evidence": [
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 66,
+        "section": "Service universitaire des activités physiques et sportives – SUAPS",
+        "text": "Service commun de l’Université, le service universitaire des activités physiques et sportives (SUAPS) a pour mission d’offrir à toutes celles et ceux qui le désirent la possibilité de pratiquer le sport de leur choix gratuitement.",
+        "relevance": 2
+      },
+      {
+        "document": "guide_etudiant_2026-2027.pdf",
+        "page": 66,
+        "section": "SUAPS – Activités sportives",
+        "text": "Une cinquantaine d’activités disponibles dont beaucoup sont inclusives : abdos-fessiers, aïkido, athlétisme, badminton, basketball (5v5, 3v3 et fauteuil), body combat, boxe (anglaise, française, MMA et thaï), danses (contemporaine, fauteuil, hip-hop, modern jazz, rock, salsa et tango), échecs, escalade, escrime, fitness, football, futsal, kung-fu, musculation, natation, plongée, rugby, step, thai chi chuan, tennis, tennis de table, volley-ball, VTT, yoga et zumba (modifications possibles)…",
+        "relevance": 2
+      }
+    ],
+    "notes": "Le guide ne parle pas d'« EC libre » pour le sport (il dit « formation qualifiante (EC) et formation personnelle »)."
+  },
+  {
+    "question_id": "Q010",
+    "question": "Quel est le taux de réussite en première année de licence ?",
+    "type": "sans_reponse",
+    "document": "guide_etudiant_2026-2027.pdf",
+    "reference_answer": "Le guide ne contient pas cette information : question sans réponse.",
+    "relevant_evidence": [],
+    "notes": "Aucune occurrence trouvée ; à revérifier avec Ctrl+F dans le PDF. À analyser séparément."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {"id": "Q001", "type": "multi-contextes", "query": "Quelles sont les étapes de l'inscription administrative à Paris 8 (candidature, CVEC, paiement, carte d'étudiant) ?"},
+  {"id": "Q002", "type": "factuelle", "query": "Peut-on payer ses droits d'inscription en plusieurs fois, et jusqu'à quand ?"},
+  {"id": "Q003", "type": "factuelle", "query": "Qui est exonéré de la CVEC ?"},
+  {"id": "Q004", "type": "factuelle", "query": "Combien de livres peut-on emprunter à la BU et pour combien de temps ?"},
+  {"id": "Q005", "type": "factuelle", "query": "Quels sont les horaires d'ouverture du CROUS sur le campus de Paris 8 ?"},
+  {"id": "Q006", "type": "factuelle", "query": "Quelles sont les conditions d'âge pour une première bourse sur critères sociaux ?"},
+  {"id": "Q007", "type": "multi-contextes", "query": "Que peut faire un étudiant à mobilité réduite pour signaler un problème d'accessibilité sur le campus ou se faire accompagner ?"},
+  {"id": "Q008", "type": "factuelle", "query": "Quelle démarche et quelles dates pour un étudiant étranger hors Espace économique européen qui s'inscrit pour la première fois en licence ?"},
+  {"id": "Q009", "type": "factuelle", "query": "Quel service de l'université propose des activités sportives gratuites aux étudiants, et lesquelles ?"},
+  {"id": "Q010", "type": "sans_reponse", "query": "Quel est le taux de réussite en première année de licence ?"}
+]
