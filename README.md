@@ -25,6 +25,7 @@
 5. [Passation vers l'Axe 3 (Contrat d'intégration)](#5-passation-vers-laxe-3-contrat-dintégration)
 6. [Livrables du projet](#6-livrables-du-projet)
 7. [Captures de la plateforme DeepFlow](#7-captures-de-la-plateforme-deepflow)
+8. [Conclusion, Perspectives & Remerciements](#8-conclusion-perspectives--remerciements)
 
 ---
 
@@ -278,3 +279,28 @@ L'Axe 1 livre à l'équipe **Axe 3 (Génération LLM)** un socle Retrieval prêt
 | Endpoints SSE publiés & clés `X-API-Key` | Exécution réussie du pipeline Bonus Rerank |
 | :---: | :---: |
 | ![Endpoints publiés](screenshots/06_endpoints_publies.png) | ![Exécution Bonus Rerank](images/execution_05_bonus_rerank.png) |
+
+---
+
+## 8. Conclusion, Perspectives & Remerciements
+
+### Bilan de l'Axe 1
+Ce travail a permis de bâtir et de valider expérimentalement un socle de **Retrieval RAG reproductible et prêt pour la production** pour l'Université Paris 8 :
+- **100 % des 800 chunks** audités manuellement sur 4 bases PGVector isolées.
+- Une architecture gagnante claire : **`recursive_bge-m3_hybrid`** (`nDCG@10 = 0.7880`, `1 196 ms`) et **`+ BGE-Reranker-v2-M3`** (`nDCG@10 = 0.8776`, `MRR@10 = 0.8889`).
+- Un **démonstrateur POC Streamlit** complet et bilingue prêt pour la passation vers l'**Axe 3**.
+
+### Perspectives d'évolution
+- **Déploiement GPU du Cross-Encoder (`BGE-Reranker-v2-M3`)** pour ramener la latence de réordonnancement sous la seconde.
+- **Extension multi-corpus** : intégration d'autres documents institutionnels de Paris 8 (règlements des études, calendriers universitaires, guides UFR).
+- **Intégration complète Axes 2, 3 & 4** : routage agentique, génération LLM sous garde anti-hallucination (`rerank_score >= 0.15`) et évaluation continue (*Faithfulness* / retours utilisateurs).
+
+### Remerciements & Auteur
+- **Auteur :** **ANTON NELCON Steve** — Master 2 I2A (Ingénierie en Intelligence Artificielle), Université Paris 8 (2026–2027)
+- **Partenaire :** **DSIN — Université Paris 8**, avec les remerciements à **Sanghun BANG** pour l'accompagnement, l'accès à la plateforme DeepFlow et les retours tout au long du projet.
+
+---
+
+<p align="center">
+  <em>Projet DeepFlow — Axe 1 • Université Paris 8 (Vincennes – Saint-Denis) • Master 2 I2A</em>
+</p>
