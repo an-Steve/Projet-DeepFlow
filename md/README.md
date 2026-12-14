@@ -6,7 +6,7 @@
 
 ## Comment consulter ce rendu
 
-- **Soutenance PDF (48 slides) :** ouvrir `document/Soutenance_ANTONNELCON_Steve.pdf` (inclut la présentation complète de l'interface Streamlit en modes clair, sombre et anglais, ainsi qu'un exemple guidé pas à pas).
+- **Soutenance PDF (51 slides) :** ouvrir `document/Soutenance_ANTONNELCON_Steve.pdf` (8 parties : contexte, 8 étapes & benchmark, analyse technique, interface Streamlit, impressions personnelles, conclusion, passation Axe 3 et annexes).
 - **Livrables PDF (1 à 5) :** disponibles dans `document/Livrable1_ANTONNELCON_Steve.pdf` à `document/Livrable5_ANTONNELCON_Steve.pdf`.
 - **Interface Streamlit (POC) :** voir `Interface/README.md` (`python -m streamlit run Interface/app.py`).
 - **Cahier des charges PDF complet :** ouvrir `document/cahier_des_charges_axe1_Steve.pdf` (dossier technique complet avec architecture, 10 graphiques, galerie des 12 configurations et preuves d'exécution).
@@ -30,7 +30,7 @@ ProjetDeepFlow/
 │   ├── axe1_Steve.html                # Export HTML autonome (lisible sans Jupyter)
 │   └── agent_rag_dsin_paris8.ipynb    # Agent IA RAG DSIN Paris 8 (interface ipywidgets)
 ├── document/                          # Documents PDF (corpus, livrables et soutenance)
-│   ├── Soutenance_ANTONNELCON_Steve.pdf # Présentation de soutenance (48 slides)
+│   ├── Soutenance_ANTONNELCON_Steve.pdf # Présentation de soutenance (51 slides)
 │   ├── Livrable1_ANTONNELCON_Steve.pdf .. Livrable5_ANTONNELCON_Steve.pdf
 │   ├── cahier_des_charges_axe1_Steve.pdf
 │   └── guide_etudiant_2026-2027.pdf
@@ -65,7 +65,7 @@ ProjetDeepFlow/
 | `md/explication.md` | Méthodologie & architecture | Explication complète des étapes 1 à 7, schémas Mermaid et captures DeepFlow |
 | `md/test_configurations.md` | Référentiel des endpoints | Tableaux compacts des 4 bases, des 12 configurations (+ 13e bonus Rerank), URLs et clés API |
 | `Interface/` | Démonstrateur POC Streamlit | Application web complète (`app.py`, `rag_engine.py`, `lancer_interface.bat`) : modes Clair/Sombre, FR/EN, 4 workflows DeepFlow, aperçus PDF surlignés et mode secours local |
-| `document/Soutenance_ANTONNELCON_Steve.pdf` | Support de soutenance | Présentation de **48 slides** incluant la présentation de l'interface (clair, sombre, anglais), un exemple guidé pas à pas et les paramètres avancés |
+| `document/Soutenance_ANTONNELCON_Steve.pdf` | Support de soutenance | Présentation complète de **51 slides** (8 parties : interface clair/sombre/EN, impressions personnelles, conclusion, passation Axe 3 chiffrée et 5 annexes visuelles DeepFlow) |
 | `document/Livrable1..5_ANTONNELCON_Steve.pdf` | Livrables du projet | Les 5 livrables officiels du projet DeepFlow |
 | `images/` (28 PNG HD) | Configs, exécutions & interface | 12 captures individuelles (`config_01` à `config_12`), 7 captures d'exécutions réussies et **9 captures de l'interface Streamlit** (`01_Interface` à `04_06Interface`) |
 | `screenshots/` (6 PNG HD) | Vues globales DeepFlow | 4 bases actives, pipeline Recursive nettoyé (`extract_plain_text` + `batch_size=4`), chunks sans JSON, meilleur workflow, bonus Rerank et endpoints |
