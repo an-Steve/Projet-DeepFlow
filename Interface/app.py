@@ -1291,6 +1291,7 @@ with st.sidebar:
     components.html(
         f"""
         <script>
+        /* lang:{st.session_state.lang} */
         (function() {{
             const doc = window.parent.document;
             const win = window.parent;
@@ -1304,7 +1305,6 @@ with st.sidebar:
                 tip.id = "deepflow-wf-tooltip";
                 doc.body.appendChild(tip);
             }}
-            tip.innerHTML = src.innerHTML;
             tip.style.cssText = [
                 "display:none",
                 "position:fixed",
@@ -1326,15 +1326,23 @@ with st.sidebar:
                 "white-space:normal",
                 "word-wrap:break-word"
             ].join(";");
-            tip.querySelectorAll(".wf-tooltip-item").forEach(function(el) {{
-                el.style.marginTop = "7px";
-                el.style.paddingTop = "7px";
-                el.style.borderTop = "1px dashed {border_soft}";
-            }});
+            function syncTipContent() {{
+                const currentSrc = doc.getElementById("wf-tooltip-source");
+                if (currentSrc) {{
+                    tip.innerHTML = currentSrc.innerHTML;
+                    tip.querySelectorAll(".wf-tooltip-item").forEach(function(el) {{
+                        el.style.marginTop = "7px";
+                        el.style.paddingTop = "7px";
+                        el.style.borderTop = "1px dashed {border_soft}";
+                    }});
+                }}
+            }}
+            syncTipContent();
 
             let closeTimer = null;
             const reducedMotion = win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
             function positionTip() {{
+                syncTipContent();
                 const rect = btn.getBoundingClientRect();
                 tip.style.display = "block";
                 const tipW = tip.offsetWidth || 380;
