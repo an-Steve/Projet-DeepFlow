@@ -1,33 +1,58 @@
-# Projet DeepFlow — Axe 1 : Évaluation expérimentale du Retrieval RAG & Démonstrateur POC
+# Projet DeepFlow — Axe 1 : Assistant conversationnel d'information et d'orientation universitaire
 
-> **Master 2 I2A — Université Paris 8 (2026–2027)**  
+> **Université Paris 8 (Vincennes – Saint-Denis) • Master 2 I2A • Soutenance 2026–2027**  
 > **Étudiant :** ANTON NELCON Steve  
 > **Partenaire :** DSIN — Université Paris 8 (Sanghun BANG)  
-> **Corpus :** `document/guide_etudiant_2026-2027.pdf` (Guide de l'étudiant 2026–2027)
+> **Corpus :** [`document/guide_etudiant_2026-2027.pdf`](document/guide_etudiant_2026-2027.pdf)
 
 ---
 
-## Présentation du projet
+## Sommaire
 
-Ce dépôt regroupe l'ensemble des travaux réalisés dans le cadre de **l'Axe 1 du Projet DeepFlow** : la conception, l'évaluation expérimentale rigoureuse et la mise en production d'un **assistant conversationnel d'information et d'orientation universitaire** pour la DSIN de l'Université Paris 8.
-
-L'étude compare systématiquement **12 configurations de retrieval** (2 parseurs × 2 modèles d'embeddings × 3 modes de recherche) + **1 configuration bonus avec Reranking** (`BAAI/bge-reranker-v2-m3`) sur un jeu de vérité terrain annoté à 100 %, et aboutit à un **démonstrateur web Streamlit** prêt pour la passation vers l'Axe 3.
+1. [Introduction, Contexte & Problématique](#1-introduction-contexte--problématique)
+2. [Architecture globale & Répartition des 4 Axes](#2-architecture-globale--répartition-des-4-axes)
+3. [Benchmark & Résultats clés (12 + 1 configurations)](#3-benchmark--résultats-clés-12--1-configurations)
+4. [Démonstrateur POC Streamlit (`Interface/`)](#4-démonstrateur-poc-streamlit-interface)
+5. [Livrables du projet](#5-livrables-du-projet)
+6. [Captures de la plateforme DeepFlow](#6-captures-de-la-plateforme-deepflow)
 
 ---
 
-## Architecture du projet
+## 1. Introduction, Contexte & Problématique
+
+### Contexte DSIN & Université Paris 8
+- **L'Université Paris 8 (Vincennes – Saint-Denis)** est une université publique francilienne accueillant **plus de 22 000 étudiants** (Licences, Masters, Doctorats, étudiants internationaux) avec une forte diversité de démarches administratives (inscriptions, CVEC, bourses CROUS, BU, accessibilité PMR, sport SUAPS).
+- **Besoin de la DSIN** (Direction du Système d'Information et du Numérique, resp. **Sanghun BANG**) : réduire la charge d'orientation et moderniser l'accès à l'information universitaire.
+- **Corpus de référence** : [`guide_etudiant_2026-2027.pdf`](document/guide_etudiant_2026-2027.pdf) (plus de **100 pages denses**), où la recherche classique par mots-clés reste insuffisante.
+
+### Objectif du projet
+Concevoir un **assistant conversationnel RAG fiable et sourcé** capable de répondre en langage naturel en citant les pages exactes du guide.  
+L'**Axe 1** joue un rôle critique : si le module de *Retrieval* ne remonte pas les bons passages dans le Top-10, la génération (Axe 3) produira des réponses incomplètes ou des hallucinations.
+
+### Problématique de l'Axe 1
+> *« Comment configurer le découpage (`Docling` vs `Recursive`), l'embedding (`MiniLM` vs `BGE-M3`), la recherche (`Sparse`, `Dense`, `Hybrid`) et le réordonnancement sur un corpus administratif francophone afin de maximiser la pertinence Top-10 tout en maîtrisant la latence et les questions hors-corpus ? »*
+
+---
+
+## 2. Architecture globale & Répartition des 4 Axes
+
+### Répartition des 4 Axes du projet
+- **Axe 1 (ANTON NELCON Steve)** : Optimisation des embeddings, du retrieval RAG sur DeepFlow & Démonstrateur POC.
+- **Axe 2** : Orchestration agentique et routage intelligent.
+- **Axe 3** : Fiabilité des réponses et prévention des hallucinations.
+- **Axe 4** : Mémoire conversationnelle et évaluation continue.
+
+### Pipeline technique (Architecture en 4 étages)
 
 ```mermaid
 flowchart LR
-    A["Corpus PDF<br/>guide_etudiant_2026-2027.pdf"] --> B["Ingestion DeepFlow<br/>Docling (619 chunks)<br/>Recursive (181 chunks + extract_plain_text)"]
-    B --> C["Indexation PGVector<br/>4 bases vectorielles<br/>MiniLM-L6-v2 vs BGE-M3"]
-    C --> D["Retrieval & Reranking<br/>Dense / Sparse / Hybrid<br/>+ BGE-Reranker-v2-M3"]
-    D --> E["API Endpoints SSE<br/>/chat + X-API-Key"]
-    E --> F["POC Streamlit<br/>Interface/app.py & rag_engine.py"]
-    E --> G["Agent Notebook<br/>notebook/agent_rag_dsin_paris8.ipynb"]
+    A["1. Corpus & Vérité Terrain<br/>guide_etudiant_2026-2027.pdf<br/>10 questions (Q001–Q010)"] --> B["2. Ingestion DeepFlow<br/>Docling (619 chunks)<br/>Recursive (181 chunks + extract_plain_text)"]
+    B --> C["3. Indexation PGVector<br/>4 bases vectorielles isolées<br/>MiniLM-L6-v2 vs BGE-M3"]
+    C --> D["4. Retrieval & Reranking<br/>12 + 1 Workflows SSE<br/>+ BGE-Reranker-v2-M3"]
+    D --> E["5. Applications Clientes<br/>POC Streamlit (Interface/app.py)<br/>Agent Notebook (ipywidgets)"]
 ```
 
-### Arborescence du dépôt
+### Arborescence du dépôt `ProjetDeepFlow/`
 
 ```text
 ProjetDeepFlow/
@@ -38,7 +63,7 @@ ProjetDeepFlow/
 │   ├── requirements.txt               # Dépendances Python
 │   └── README.md                      # Guide de lancement de l'interface
 ├── notebook/                          # Notebooks Jupyter & Agent interactif
-│   ├── axe1_Steve.ipynb               # Notebook d'évaluation complet (10 graphiques intégrés)
+│   ├── axe1_Steve.ipynb               # Notebook principal d'évaluation (10 graphiques intégrés)
 │   ├── axe1_Steve.html                # Export HTML autonome (lisible sans Jupyter)
 │   └── agent_rag_dsin_paris8.ipynb    # Agent IA RAG DSIN Paris 8 (interface ipywidgets)
 ├── document/                          # Livrables PDF, corpus et support de soutenance
@@ -61,7 +86,7 @@ ProjetDeepFlow/
 
 ---
 
-## Résultats clés du benchmark (Axe 1)
+## 3. Benchmark & Résultats clés (12 + 1 configurations)
 
 | Indicateur / Vérification | Résultat observé |
 | :--- | :--- |
@@ -83,27 +108,11 @@ ProjetDeepFlow/
 
 ---
 
-## Captures de la plateforme DeepFlow (`screenshots/`)
+## 4. Démonstrateur POC Streamlit (`Interface/`)
 
-| Bases de connaissances PGVector (4 index actifs) | Pipeline d'alimentation Recursive nettoyé |
-| :---: | :---: |
-| ![Bases de connaissances](screenshots/01_bases_connaissances.png) | ![Pipeline Recursive](screenshots/02_pipeline_alimentation_recursive.png) |
-
-| Workflow gagnant (`recursive_bge-m3_hybrid`) | Workflow Bonus + Rerank (`BGE-Reranker-v2-M3`) |
-| :---: | :---: |
-| ![Workflow meilleure config](screenshots/04_workflow_meilleure_config.png) | ![Workflow Bonus Rerank](screenshots/05_workflow_bonus_rerank.png) |
-
-| Endpoints SSE publiés & clés `X-API-Key` | Exécution réussie du pipeline Bonus Rerank |
-| :---: | :---: |
-| ![Endpoints publiés](screenshots/06_endpoints_publies.png) | ![Exécution Bonus Rerank](images/execution_05_bonus_rerank.png) |
-
----
-
-## Démonstrateur POC Streamlit (`Interface/`)
-
-L'application Streamlit (`Interface/app.py` + `Interface/rag_engine.py`) consomme directement les endpoints SSE DeepFlow et propose :
+L'application Streamlit ([`Interface/app.py`](Interface/app.py) + [`Interface/rag_engine.py`](Interface/rag_engine.py)) consomme directement les endpoints SSE DeepFlow et propose :
 - Sélection parmi les **4 workflows validés** (`recursive_bge-m3_hybrid + Rerank`, `recursive_bge-m3_hybrid`, `recursive_bge-m3_sparse`, `docling_bge-m3_hybrid`)
-- Réglage de `top_k` et du seuil d'abstention hors-corpus (`rerank_score`)
+- Réglage de `top_k` et du seuil d'abstention hors-corpus (`rerank_score` à `0.15`)
 - **Mode Clair / Sombre** et interface bilingue **FR / EN**
 - **Aperçus visuels PDF** (`pymupdf`) avec résolution automatique de la page du guide étudiant et surlignage des termes
 - Mode secours local si le serveur DeepFlow est hors ligne
@@ -131,15 +140,33 @@ Ou sous Windows via le lanceur dédié :
 .\Interface\lancer_interface.bat
 ```
 
-Ouvrir ensuite `http://localhost:8501` dans le navigateur.
+---
+
+## 5. Livrables du projet
+
+| Livrable | Fichier / Lien | Description |
+| :--- | :--- | :--- |
+| **Notebook principal (Axe 1)** | [**`notebook/axe1_Steve.ipynb`**](notebook/axe1_Steve.ipynb) | Notebook complété et exécuté : benchmark des 12 + 1 configs, 10 graphiques, tests statistiques (Wilcoxon, Spearman) et analyse argumentée |
+| **Export HTML du Notebook** | [`notebook/axe1_Steve.html`](notebook/axe1_Steve.html) | Version autonome consultable directement dans un navigateur |
+| **Agent IA RAG DSIN Paris 8** | [`notebook/agent_rag_dsin_paris8.ipynb`](notebook/agent_rag_dsin_paris8.ipynb) | Interface interactive `ipywidgets` (clair/sombre, aperçus PDF, suivi) |
+| **Support de soutenance (53 slides)** | [`document/Soutenance_ANTONNELCON_Steve.pdf`](document/Soutenance_ANTONNELCON_Steve.pdf) | Présentation complète (8 parties, architecture, résultats, passation Axe 3 et 6 annexes) |
+| **Cahier des charges technique** | [`document/cahier_des_charges_axe1_Steve.pdf`](document/cahier_des_charges_axe1_Steve.pdf) | Dossier technique complet avec architecture, 10 graphiques et preuves d'exécution |
+| **Livrables officiels 1 à 5** | [`document/Livrable1_ANTONNELCON_Steve.pdf`](document/Livrable1_ANTONNELCON_Steve.pdf) · [`Livrable2`](document/Livrable2_ANTONNELCON_Steve.pdf) · [`Livrable3`](document/Livrable3_ANTONNELCON_Steve.pdf) · [`Livrable4`](document/Livrable4_ANTONNELCON_Steve.pdf) · [`Livrable5`](document/Livrable5_ANTONNELCON_Steve.pdf) | Les 5 livrables officiels du projet DeepFlow |
+| **Démonstrateur Streamlit** | [`Interface/app.py`](Interface/app.py) · [`Interface/rag_engine.py`](Interface/rag_engine.py) | Application web POC prête pour la passation vers l'Axe 3 |
+| **Documentation & API** | [`md/explication.md`](md/explication.md) · [`md/test_configurations.md`](md/test_configurations.md) | Méthodologie détaillée et référentiel des endpoints SSE |
 
 ---
 
-## Documentation, Livrables & Soutenance
+## 6. Captures de la plateforme DeepFlow
 
-- **Soutenance (53 slides avec architecture et annexes)** : [document/Soutenance_ANTONNELCON_Steve.pdf](document/Soutenance_ANTONNELCON_Steve.pdf)
-- **Cahier des charges technique** : [document/cahier_des_charges_axe1_Steve.pdf](document/cahier_des_charges_axe1_Steve.pdf)
-- **Livrables 1 à 5** : `document/Livrable1_ANTONNELCON_Steve.pdf` à `document/Livrable5_ANTONNELCON_Steve.pdf`
-- **Notebook d'analyse (interactif & HTML)** : [notebook/axe1_Steve.ipynb](notebook/axe1_Steve.ipynb) · [notebook/axe1_Steve.html](notebook/axe1_Steve.html)
-- **Agent conversationnel Jupyter (`ipywidgets`)** : [notebook/agent_rag_dsin_paris8.ipynb](notebook/agent_rag_dsin_paris8.ipynb)
-- **Méthodologie & référentiel des endpoints** : [md/explication.md](md/explication.md) · [md/test_configurations.md](md/test_configurations.md)
+| Bases de connaissances PGVector (4 index actifs) | Pipeline d'alimentation Recursive nettoyé |
+| :---: | :---: |
+| ![Bases de connaissances](screenshots/01_bases_connaissances.png) | ![Pipeline Recursive](screenshots/02_pipeline_alimentation_recursive.png) |
+
+| Workflow gagnant (`recursive_bge-m3_hybrid`) | Workflow Bonus + Rerank (`BGE-Reranker-v2-M3`) |
+| :---: | :---: |
+| ![Workflow meilleure config](screenshots/04_workflow_meilleure_config.png) | ![Workflow Bonus Rerank](screenshots/05_workflow_bonus_rerank.png) |
+
+| Endpoints SSE publiés & clés `X-API-Key` | Exécution réussie du pipeline Bonus Rerank |
+| :---: | :---: |
+| ![Endpoints publiés](screenshots/06_endpoints_publies.png) | ![Exécution Bonus Rerank](images/execution_05_bonus_rerank.png) |
