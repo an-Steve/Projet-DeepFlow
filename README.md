@@ -1,5 +1,11 @@
 # Projet DeepFlow — Axe 1 : Assistant conversationnel d'information et d'orientation universitaire
 
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-POC_Web-FF4B4B?logo=streamlit&logoColor=white)
+![DeepFlow](https://img.shields.io/badge/DeepFlow-PGVector_%26_SSE-800020)
+![Embeddings](https://img.shields.io/badge/Embeddings-BGE--M3_%7C_MiniLM-16A34A)
+![Université Paris 8](https://img.shields.io/badge/Université_Paris_8-Master_2_I2A-800020)
+
 > **Université Paris 8 (Vincennes – Saint-Denis) • Master 2 I2A • Soutenance 2026–2027**  
 > **Étudiant :** ANTON NELCON Steve  
 > **Partenaire :** DSIN — Université Paris 8 (Sanghun BANG)  
@@ -11,11 +17,14 @@
 
 1. [Introduction, Contexte & Problématique](#1-introduction-contexte--problématique)
 2. [Architecture globale & Répartition des 4 Axes](#2-architecture-globale--répartition-des-4-axes)
-4. [Méthodologie en 8 étapes & Benchmark (12 + 1 configs)](#3-méthodologie-en-8-étapes--benchmark-12--1-configs)
+3. [Méthodologie en 8 étapes & Benchmark (12 + 1 configs)](#3-méthodologie-en-8-étapes--benchmark-12--1-configs)
+   - [Tableau comparatif complet (12 + 1 configurations)](#tableau-comparatif-complet-12--1-configurations)
+   - [Difficultés rencontrées & Solutions apportées](#difficultés-rencontrées--solutions-apportées)
    - [Les 5 questions du jury (Soutenance)](#les-5-questions-du-jury-soutenance)
-5. [Démonstrateur POC Streamlit (`Interface/`)](#4-démonstrateur-poc-streamlit-interface)
-6. [Livrables du projet](#5-livrables-du-projet)
-7. [Captures de la plateforme DeepFlow](#6-captures-de-la-plateforme-deepflow)
+4. [Démonstrateur POC Streamlit & Agent Jupyter](#4-démonstrateur-poc-streamlit--agent-jupyter)
+5. [Passation vers l'Axe 3 (Contrat d'intégration)](#5-passation-vers-laxe-3-contrat-dintégration)
+6. [Livrables du projet](#6-livrables-du-projet)
+7. [Captures de la plateforme DeepFlow](#7-captures-de-la-plateforme-deepflow)
 
 ---
 
@@ -137,6 +146,35 @@ Pour garantir une démarche rigoureuse et reproductible, l'ensemble des travaux 
 | :---: | :---: |
 | ![Front de Pareto](axe1_final_results/fig7_pareto_quality_latency.png) | ![Profils individuels](axe1_final_results/fig10_12_configs_individual_profiles.png) |
 
+### Tableau comparatif complet (12 + 1 configurations)
+
+Résultats mesurés sur les **9 questions avec réponse** (`Q001`–`Q009`, `top_k = 10`, issues de [`axe1_final_results/comparison.csv`](axe1_final_results/comparison.csv)) :
+
+| Rang | Configuration | `nDCG@10` | `Recall@10` | `MRR@10` | `HitRate@10` | `Precision@10` | Latence moy. |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Bonus** | **`recursive_bge-m3_hybrid + Rerank`** | **`0.8776`** | `0.9444` | **`0.8889`** | **`1.0000`** | `—` | `6 444 ms` *(CPU)* |
+| **1** | **`recursive_bge-m3_hybrid`** | **`0.7880`** | **`0.9444`** | **`0.7568`** | **`1.0000`** | **`0.1333`** | `1 196 ms` |
+| **2** | **`recursive_bge-m3_sparse`** | `0.7628` | `0.9074` | `0.7444` | `1.0000` | `0.1222` | **`932 ms`** |
+| **3** | `recursive_minilm_sparse` | `0.7628` | `0.9074` | `0.7444` | `1.0000` | `0.1222` | `958 ms` |
+| **4** | `recursive_bge-m3_dense` | `0.7410` | `0.9074` | `0.7454` | `1.0000` | `0.1222` | `982 ms` |
+| **5** | `docling_minilm_sparse` | `0.6987` | `0.7778` | `0.7444` | `0.8889` | `0.1111` | `1 081 ms` |
+| **6** | `docling_bge-m3_sparse` | `0.6987` | `0.7778` | `0.7444` | `0.8889` | `0.1111` | `945 ms` |
+| **7** | `docling_bge-m3_hybrid` | `0.6699` | `0.7778` | `0.6704` | `0.8889` | `0.1111` | `1 057 ms` |
+| **8** | `docling_bge-m3_dense` | `0.6506` | `0.8056` | `0.6049` | `0.8889` | `0.1222` | `1 000 ms` |
+| **9** | `docling_minilm_hybrid` | `0.6065` | `0.7778` | `0.5807` | `0.8889` | `0.1111` | `1 105 ms` |
+| **10** | `recursive_minilm_hybrid` | `0.5282` | `0.7222` | `0.4815` | `0.7778` | `0.1111` | `991 ms` |
+| **11** | `docling_minilm_dense` | `0.4824` | `0.6667` | `0.4630` | `0.7778` | `0.0889` | `941 ms` |
+| **12** | `recursive_minilm_dense` | `0.3013` | `0.4444` | `0.2815` | `0.4444` | `0.0667` | `914 ms` |
+
+### Difficultés rencontrées & Solutions apportées
+
+| Difficulté technique | Impact observé | Solution mise en place |
+| :--- | :--- | :--- |
+| **Bruit JSON dans le pipeline Recursive** | Chunks pollués par des métadonnées structurelles | Nettoyage en amont via `extract_plain_text` → **181 chunks propres** |
+| **Saturation RAM lors de l'ingestion** | Erreurs / instabilité sur l'indexation `BGE-M3` | Réduction du paramètre `batch_size = 4` dans le nœud Embeddings |
+| **Troncature & biais anglophone de `MiniLM`** | Effondrement en Dense (`0.3013` sur 256 tokens) | Passage à `BAAI/bge-m3` (1024d, multilingue, 8 192 tokens) |
+| **Latence CPU du Cross-Encoder Rerank** | Temps de réponse `6 444 ms` sur CPU (×5,4) | Mode rapide `Hybrid` sans Rerank (`1 196 ms`) + fenêtre `top_k = 5` pour l'Axe 3 |
+
 ### Les 5 questions du jury (Soutenance)
 
 | # | Question du jury | Réponse étayée par les résultats (Axe 1) |
@@ -149,14 +187,16 @@ Pour garantir une démarche rigoureuse et reproductible, l'ensemble des travaux 
 
 ---
 
-## 4. Démonstrateur POC Streamlit (`Interface/`)
+## 4. Démonstrateur POC Streamlit & Agent Jupyter
+
+### Interface Web Streamlit (`Interface/`)
 
 L'application Streamlit ([`Interface/app.py`](Interface/app.py) + [`Interface/rag_engine.py`](Interface/rag_engine.py)) consomme directement les endpoints SSE DeepFlow et propose :
 - Sélection parmi les **4 workflows validés** (`recursive_bge-m3_hybrid + Rerank`, `recursive_bge-m3_hybrid`, `recursive_bge-m3_sparse`, `docling_bge-m3_hybrid`)
 - Réglage de `top_k` et du seuil d'abstention hors-corpus (`rerank_score` à `0.15`)
 - **Mode Clair / Sombre** et interface bilingue **FR / EN**
 - **Aperçus visuels PDF** (`pymupdf`) avec résolution automatique de la page du guide étudiant et surlignage des termes
-- Mode secours local si le serveur DeepFlow est hors ligne
+- **Mode secours local** si le serveur DeepFlow est hors ligne
 
 ### Aperçus de l'interface
 
@@ -168,22 +208,49 @@ L'application Streamlit ([`Interface/app.py`](Interface/app.py) + [`Interface/ra
 | :---: | :---: |
 | ![Interface Streamlit 3](images/03_Interface.png) | ![Interface Streamlit EN](images/0401_Interface.png) |
 
-### Lancement rapide en local
+### Prérequis, lancement & scénario de démo live
 
 ```powershell
+# 1. Installer les dépendances
 pip install -r Interface/requirements.txt
+
+# 2. Lancer l'application Streamlit (http://localhost:8501)
 python -m streamlit run Interface/app.py
+# Ou sous Windows via le lanceur dédié :
+.\Interface\lancer_interface.bat
 ```
 
-Ou sous Windows via le lanceur dédié :
+**Scénario de test recommandé (3 clics) :**
+1. **Inscription (`Q001`)** → vérifier les sources citées et l'aperçu PDF surligné.
+2. **Sigle exact (`Q003` — CVEC)** → comparer les workflows `Hybrid` vs `Sparse`.
+3. **Question hors-corpus (`Q010` — Taux de réussite L1)** → vérifier le déclenchement de l'abstention (`rerank_score = 0.0631 < 0.15`).
+
+### Agent interactif Jupyter (`notebook/agent_rag_dsin_paris8.ipynb`)
+
+Un second démonstrateur interactif sous `ipywidgets` est disponible dans [`notebook/agent_rag_dsin_paris8.ipynb`](notebook/agent_rag_dsin_paris8.ipynb) (mode clair/sombre, liens `#page=<N>`, surlignage `<mark>`, aperçus PDF et questions de suivi automatiques) :
 
 ```powershell
-.\Interface\lancer_interface.bat
+pip install jupyterlab
+python -m jupyter lab notebook/agent_rag_dsin_paris8.ipynb
 ```
 
 ---
 
-## 5. Livrables du projet
+## 5. Passation vers l'Axe 3 (Contrat d'intégration)
+
+L'Axe 1 livre à l'équipe **Axe 3 (Génération LLM)** un socle Retrieval prêt à l'emploi sans aucun setup PGVector à refaire :
+
+| Élément transmis | Spécification / Règle recommandée |
+| :--- | :--- |
+| **4 Endpoints SSE & Clés `X-API-Key`** | Référencés dans [`md/test_configurations.md`](md/test_configurations.md) et [`md/cles_api_deepflow.md`](md/cles_api_deepflow.md) |
+| **Moteur recommandé** | **`recursive_bge-m3_hybrid + Rerank`** (précision max `nDCG@10 = 0.8776`) ou **`recursive_bge-m3_hybrid`** (`1 196 ms` sur CPU) |
+| **Fenêtre de contexte (`top_k`)** | **`top_k = 5`** (`87,0 %` des informations utiles dès 5 extraits, `100 % HitRate` dès `k = 3`, zéro bruit) |
+| **Garde anti-hallucination** | **Bloquer l'appel LLM si `rerank_score < 0.15`** et renvoyer une réponse d'abstention (*« Hors guide »*, prouvé sur `Q010 = 0.0631`) |
+| **Grounding & Évaluation Axe 3** | Forcer la citation `[Source N] + page` et mesurer *Faithfulness* & taux d'hallucination sur `questions.json` + `ground_truth_axe1.json` |
+
+---
+
+## 6. Livrables du projet
 
 | Livrable | Fichier / Lien | Description |
 | :--- | :--- | :--- |
@@ -198,7 +265,7 @@ Ou sous Windows via le lanceur dédié :
 
 ---
 
-## 6. Captures de la plateforme DeepFlow
+## 7. Captures de la plateforme DeepFlow
 
 | Bases de connaissances PGVector (4 index actifs) | Pipeline d'alimentation Recursive nettoyé |
 | :---: | :---: |
