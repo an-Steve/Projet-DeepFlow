@@ -262,7 +262,7 @@ L'Axe 1 livre à l'équipe **Axe 3 (Génération LLM)** un socle Retrieval prêt
 | **Cahier des charges technique** | [`document/cahier_des_charges_axe1_Steve.pdf`](document/cahier_des_charges_axe1_Steve.pdf) | Dossier technique complet avec architecture, 10 graphiques et preuves d'exécution |
 | **Livrables officiels 1 à 5** | [`document/Livrable1_ANTONNELCON_Steve.pdf`](document/Livrable1_ANTONNELCON_Steve.pdf) · [`Livrable2`](document/Livrable2_ANTONNELCON_Steve.pdf) · [`Livrable3`](document/Livrable3_ANTONNELCON_Steve.pdf) · [`Livrable4`](document/Livrable4_ANTONNELCON_Steve.pdf) · [`Livrable5`](document/Livrable5_ANTONNELCON_Steve.pdf) | Les 5 livrables officiels du projet DeepFlow |
 | **Démonstrateur Streamlit** | [`Interface/app.py`](Interface/app.py) · [`Interface/rag_engine.py`](Interface/rag_engine.py) | Application web POC prête pour la passation vers l'Axe 3 |
-| **Documentation & API** | [`md/explication.md`](md/explication.md) · [`md/test_configurations.md`](md/test_configurations.md) | Méthodologie détaillée et référentiel des endpoints SSE |
+| **Documentation & API** | [`md/explication.md`](md/explication.md) · [`md/test_configurations.md`](md/test_configurations.md) · [`md/analyse_topk_et_limites.md`](md/analyse_topk_et_limites.md) | Méthodologie détaillée, référentiel des endpoints SSE et étude `top_k` / limites |
 
 ---
 
@@ -289,6 +289,7 @@ Ce travail a permis de bâtir et de valider expérimentalement un socle de **Ret
 - **100 % des 800 chunks** audités manuellement sur 4 bases PGVector isolées.
 - Une architecture gagnante claire : **`recursive_bge-m3_hybrid`** (`nDCG@10 = 0.7880`, `1 196 ms`) et **`+ BGE-Reranker-v2-M3`** (`nDCG@10 = 0.8776`, `MRR@10 = 0.8889`).
 - Un **démonstrateur POC Streamlit** complet et bilingue prêt pour la passation vers l'**Axe 3**.
+- **Impact concret pour les 22 000 étudiants & la DSIN :** réduction de la charge d'orientation, réponses sourcées à la page près et **zéro hallucination** sur le hors-corpus (`rerank_score < 0.15`).
 
 ### Perspectives d'évolution
 - **Déploiement GPU du Cross-Encoder (`BGE-Reranker-v2-M3`)** pour ramener la latence de réordonnancement sous la seconde.
