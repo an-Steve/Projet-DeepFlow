@@ -29,7 +29,7 @@ Ouvrez l'URL affichée dans le terminal (par défaut **`http://localhost:8501`**
 
 ## Fichiers
 
-- `app.py` : interface utilisateur Streamlit (sélection du workflow DeepFlow, questions exemples, historique, affichage des sources et aperçus PDF).
+- `app.py` : interface utilisateur Streamlit (thème Clair/Sombre, interface bilingue FR/EN, sélection des 4 workflows DeepFlow avec infobulle d'aide, réglage `top_k` et seuil d'abstention `rerank_score`, exemples cliquables, questions de suivi suggérées, boutons Copier/Partager/Télécharger/Avis, affichage des sources et aperçus PDF avec surlignage).
 - `rag_engine.py` : client SSE DeepFlow, moteur de synthèse extractive / LLM optionnel, détection hors-corpus par `rerank_score` et résolution des pages PDF via `pymupdf`.
 - `lancer_interface.bat` : lanceur Windows sans invite `Email:`.
 - `requirements.txt` : dépendances Python minimales.

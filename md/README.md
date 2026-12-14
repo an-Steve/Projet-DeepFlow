@@ -6,6 +6,9 @@
 
 ## Comment consulter ce rendu
 
+- **Soutenance PDF (48 slides) :** ouvrir `document/Soutenance_ANTONNELCON_Steve.pdf` (inclut la présentation complète de l'interface Streamlit en modes clair, sombre et anglais, ainsi qu'un exemple guidé pas à pas).
+- **Livrables PDF (1 à 5) :** disponibles dans `document/Livrable1_ANTONNELCON_Steve.pdf` à `document/Livrable5_ANTONNELCON_Steve.pdf`.
+- **Interface Streamlit (POC) :** voir `Interface/README.md` (`python -m streamlit run Interface/app.py`).
 - **Cahier des charges PDF complet :** ouvrir `document/cahier_des_charges_axe1_Steve.pdf` (dossier technique complet avec architecture, 10 graphiques, galerie des 12 configurations et preuves d'exécution).
 - **Lecture directe du notebook (sans Python ni Jupyter) :** ouvrir `notebook/axe1_Steve.html` dans un navigateur (Chrome, Edge, Firefox).
 - **Notebook interactif (Axe 1) :** ouvrir `notebook/axe1_Steve.ipynb` dans Jupyter ou VS Code.
@@ -16,11 +19,19 @@
 
 ```text
 ProjetDeepFlow/
+├── Interface/                         # Application Streamlit (POC Assistant RAG DSIN)
+│   ├── app.py                         # Interface web (Clair/Sombre, FR/EN, aperçus PDF, suivi)
+│   ├── rag_engine.py                  # Client SSE DeepFlow, synthèse, hors-corpus & pymupdf
+│   ├── lancer_interface.bat           # Lanceur Windows sans invite Email
+│   ├── requirements.txt               # Dépendances Streamlit
+│   └── README.md                      # Guide de lancement de l'interface
 ├── notebook/                          # Fichiers Jupyter et agent interactif
 │   ├── axe1_Steve.ipynb               # Notebook complété et exécuté (10 graphiques intégrés)
 │   ├── axe1_Steve.html                # Export HTML autonome (lisible sans Jupyter)
 │   └── agent_rag_dsin_paris8.ipynb    # Agent IA RAG DSIN Paris 8 (interface ipywidgets)
-├── document/                          # Documents PDF (corpus et cahier des charges)
+├── document/                          # Documents PDF (corpus, livrables et soutenance)
+│   ├── Soutenance_ANTONNELCON_Steve.pdf # Présentation de soutenance (48 slides)
+│   ├── Livrable1_ANTONNELCON_Steve.pdf .. Livrable5_ANTONNELCON_Steve.pdf
 │   ├── cahier_des_charges_axe1_Steve.pdf
 │   └── guide_etudiant_2026-2027.pdf
 ├── json/                              # Questions, vérité terrain et qrels des 4 bases
@@ -34,7 +45,7 @@ ProjetDeepFlow/
 │   ├── README.md
 │   ├── explication.md
 │   └── test_configurations.md
-├── images/                            # 12 captures des configurations + 3 exécutions réussies
+├── images/                            # 12 configs + 7 exécutions + 9 captures de l'interface
 ├── screenshots/                       # 6 captures globales DeepFlow (bases, ingestion, Rerank, endpoints)
 └── axe1_final_results/                # 120 + 10 réponses JSON brutes, CSV comparatifs et 10 figures PNG
 ```
@@ -53,7 +64,10 @@ ProjetDeepFlow/
 | `json/qrels_*.json` (4 fichiers) | Qrels par index | Annotations vérifiées sur **100 % des chunks** (`619` en Docling, `181` en Recursive) |
 | `md/explication.md` | Méthodologie & architecture | Explication complète des étapes 1 à 7, schémas Mermaid et captures DeepFlow |
 | `md/test_configurations.md` | Référentiel des endpoints | Tableaux compacts des 4 bases, des 12 configurations (+ 13e bonus Rerank), URLs et clés API |
-| `images/` (19 PNG HD) | Configs & exécutions | 12 captures individuelles (`config_01` à `config_12`) + **7 captures d'exécutions réussies** (`Hybrid`, `Dense`, `Sparse`, `Bonus Rerank`, `Alimentation KB` et `Journal 100 % succès`) |
+| `Interface/` | Démonstrateur POC Streamlit | Application web complète (`app.py`, `rag_engine.py`, `lancer_interface.bat`) : modes Clair/Sombre, FR/EN, 4 workflows DeepFlow, aperçus PDF surlignés et mode secours local |
+| `document/Soutenance_ANTONNELCON_Steve.pdf` | Support de soutenance | Présentation de **48 slides** incluant la présentation de l'interface (clair, sombre, anglais), un exemple guidé pas à pas et les paramètres avancés |
+| `document/Livrable1..5_ANTONNELCON_Steve.pdf` | Livrables du projet | Les 5 livrables officiels du projet DeepFlow |
+| `images/` (28 PNG HD) | Configs, exécutions & interface | 12 captures individuelles (`config_01` à `config_12`), 7 captures d'exécutions réussies et **9 captures de l'interface Streamlit** (`01_Interface` à `04_06Interface`) |
 | `screenshots/` (6 PNG HD) | Vues globales DeepFlow | 4 bases actives, pipeline Recursive nettoyé (`extract_plain_text` + `batch_size=4`), chunks sans JSON, meilleur workflow, bonus Rerank et endpoints |
 | `axe1_final_results/` | Résultats & figures | 12 dossiers de runs (`120` appels bruts) + bonus Rerank (`10` appels), `comparison.csv`, `all_configurations.csv` et `fig1` à `fig10` |
 
