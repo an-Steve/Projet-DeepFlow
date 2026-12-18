@@ -96,7 +96,7 @@ I18N = {
             "- **Hybrid + Rerank (Recommandé)** : combine recherche sémantique (BGE-M3) + mots-clés (BM25) + réordonnancement Cross-Encoder (`bge-reranker-v2-m3`). **Meilleure précision** (`nDCG@10 = 0.8776`, `MRR@10 = 0.8889`) et filtrage fiable des questions hors-sujet, mais plus lent sur CPU (~6.4 s).\n"
             "- **Hybrid (Rapide, sans Rerank)** : même base `Recursive` + `BGE-M3` + `BM25` sans Cross-Encoder. **Meilleur compromis qualité/vitesse** (`nDCG@10 = 0.7880`, `Recall@10 = 0.9444` en ~1.2 s).\n"
             "- **Sparse (BM25 ultra-rapide)** : recherche lexicale pure par mots-clés exacts. **Le plus rapide** (~932 ms, `nDCG@10 = 0.7628`) et très fort sur les sigles (`CVEC`, `CROUS`, `SUAPS`), mais moins adapté aux reformulations.\n"
-            "- **Docling Hybrid** : découpage structurel en **619 chunks** fins conservant les numéros de page et titres de section (`nDCG@10 = 0.7069`), utile pour la traçabilité mais plus sensible à la fragmentation."
+            "- **Docling Hybrid** : découpage structurel en **619 chunks** fins conservant les numéros de page et titres de section (`nDCG@10 = 0.6699`), utile pour la traçabilité mais plus sensible à la fragmentation."
         ),
         "perf_label": "Perf :",
         "top_k_label": "Nombre de sources (top_k)",
@@ -202,7 +202,7 @@ I18N = {
             "- **Hybrid + Rerank (Recommended)**: combines semantic search (BGE-M3) + keyword matching (BM25) + Cross-Encoder reranking (`bge-reranker-v2-m3`). **Highest accuracy** (`nDCG@10 = 0.8776`, `MRR@10 = 0.8889`) and reliable out-of-scope filtering, at higher CPU latency (~6.4 s).\n"
             "- **Hybrid (Fast, no Rerank)**: same `Recursive` + `BGE-M3` + `BM25` search without Cross-Encoder. **Best speed/quality trade-off** (`nDCG@10 = 0.7880`, `Recall@10 = 0.9444` in ~1.2 s).\n"
             "- **Sparse (Ultra-fast BM25)**: pure exact-keyword lexical search. **Fastest** (~932 ms, `nDCG@10 = 0.7628`) and ideal for acronyms (`CVEC`, `CROUS`, `SUAPS`), less effective on paraphrased queries.\n"
-            "- **Docling Hybrid**: structural chunking into **619 finer chunks** preserving page numbers and section headings (`nDCG@10 = 0.7069`), useful for traceability though more sensitive to fragmentation."
+            "- **Docling Hybrid**: structural chunking into **619 finer chunks** preserving page numbers and section headings (`nDCG@10 = 0.6699`), useful for traceability though more sensitive to fragmentation."
         ),
         "perf_label": "Perf:",
         "top_k_label": "Number of sources (top_k)",

@@ -53,7 +53,7 @@ DEEPFLOW_ENDPOINTS: dict[str, dict[str, Any]] = {
         "url": "https://sworn-vitamins-crier.ngrok-free.dev/api/tenants/9fb2b041-d325-4920-9f52-2e9aa675429e/endpoints/2900ba60-eb5b-4610-9e22-3cf4c8de35d1/chat",
         "api_key": "zh6NvX0aP8e1U8SVx0pcQp4OhOS0-peSQ9XAn_PYLAA",
         "has_rerank": False,
-        "metrics": "nDCG@10 = 0.7069 | 619 chunks",
+        "metrics": "nDCG@10 = 0.6699 | 619 chunks",
         "description": "Chunks Docling avec numéros de page et titres de section.",
     },
 }
